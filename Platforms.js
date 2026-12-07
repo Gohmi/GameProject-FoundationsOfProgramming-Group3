@@ -8,6 +8,8 @@ let platform1;
  let characterPosX = 150;
  let characterPosY = 490;
 
+ let canFall = true;
+
  
 
 function setup(){
@@ -19,10 +21,18 @@ function setup(){
 function draw(){ 
 
     background(20, 180, 200);     
+   
     for(let p of platforms)//
     {
         p.make();
-
+        //Check if character is on top of platform
+        if(characterPosY === p.platformPosY ) 
+        {
+            if(characterPosX >= p.platformPosX - p.width/2 && characterPosX <= p.platformPosX + p.width/2){
+                canFall= false;
+            }
+        }
+        //
         if(keyIsDown(32)){
             p.platformPosY+= 10;
 
@@ -32,7 +42,10 @@ function draw(){
         
     }
 
-    characterPosY  += 3;
+    if(canFall){
+        characterPosY  += 3;
+    }//
+    
 
 
     characterControll(characterPosX, characterPosY);
